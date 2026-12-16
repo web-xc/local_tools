@@ -72,7 +72,6 @@ function debounce(fn, delay = 300) {
 
 function seedState(): NotepadState {
   const now = Date.now()
-  const draftId = uid()
   const demoId = uid()
   const defaultNotebook = { id: uid(), name: '我的笔记', color: NOTEBOOK_COLORS[0], createdAt: now }
   const codeNotebook = { id: uid(), name: '代码片段', color: NOTEBOOK_COLORS[2], createdAt: now }
@@ -81,17 +80,6 @@ function seedState(): NotepadState {
   return {
     notebooks: [defaultNotebook, codeNotebook, writingNotebook],
     notes: [
-      {
-        id: draftId,
-        notebookId: defaultNotebook.id,
-        title: '',
-        content: '',
-        tags: [],
-        pinned: false,
-        favorite: false,
-        createdAt: now,
-        updatedAt: now,
-      },
       {
         id: demoId,
         notebookId: defaultNotebook.id,
@@ -105,7 +93,7 @@ function seedState(): NotepadState {
       },
     ],
     activeView: 'all',
-    activeNoteId: draftId,
+    activeNoteId: demoId,
     theme: 'light',
     palette: 'heo',
     collapsedGroups: {},
