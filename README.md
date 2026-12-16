@@ -6,6 +6,8 @@
 
 Vite + Vue 3 + TypeScript · 所见即所得 Markdown · 10 套配色 · 无后端、无账号、不联网
 
+**在线体验：** [https://webxc.eu.org/local_tools/](https://webxc.eu.org/local_tools/)
+
 ![纸上 · Web 记事本](docs/screenshot.png)
 
 </div>
@@ -45,6 +47,16 @@ npm run preview   # 本地预览打包结果
 ```
 
 > 构建产物是纯静态文件，把 `dist/` 丢到任意静态服务器（GitHub Pages、Vercel、Netlify、Nginx）即可运行，不需要后端。
+
+### 部署到 GitHub Pages
+
+仓库内置 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)，推送到 `main` 即自动构建并发布：
+
+1. 仓库 **Settings → Pages → Source** 选 **GitHub Actions**
+2. 推送代码：`git push origin main`
+3. 访问 <https://webxc.eu.org/local_tools/>
+
+> 构建使用 `base: './'` 相对路径，产物同时兼容根目录与子目录部署。
 
 ---
 
