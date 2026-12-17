@@ -6,8 +6,6 @@
 
 Vite + Vue 3 + TypeScript · 所见即所得 Markdown · 10 套配色 · 无后端、无账号、不联网
 
-**在线体验：** [https://webxc.eu.org/local_tools/](https://webxc.eu.org/local_tools/)
-
 ![纸上 · Web 记事本](docs/screenshot.png)
 
 </div>
@@ -29,6 +27,14 @@ Vite + Vue 3 + TypeScript · 所见即所得 Markdown · 10 套配色 · 无后�
 
 ## 快速开始
 
+### 一键启动（Windows）
+
+双击项目根目录的 **`start.vbs`**：静默在后台启动本地服务（不弹命令行窗口），就绪后自动用默认浏览器打开 <http://127.0.0.1:5173/>。服务已在运行时只会打开浏览器，不会重复启动。
+
+> 该脚本直接调用 `node_modules/vite/bin/vite.js`，首次使用前需已执行过一次 `npm install`。
+
+### 命令行启动
+
 ```bash
 # 1. 安装依赖
 npm install
@@ -46,17 +52,7 @@ npm run build     # vue-tsc 类型检查 + vite 打包，产物在 dist/
 npm run preview   # 本地预览打包结果
 ```
 
-> 构建产物是纯静态文件，把 `dist/` 丢到任意静态服务器（GitHub Pages、Vercel、Netlify、Nginx）即可运行，不需要后端。
-
-### 部署到 GitHub Pages
-
-仓库内置 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)，推送到 `main` 即自动构建并发布：
-
-1. 仓库 **Settings → Pages → Source** 选 **GitHub Actions**
-2. 推送代码：`git push origin main`
-3. 访问 <https://webxc.eu.org/local_tools/>
-
-> 构建使用 `base: './'` 相对路径，产物同时兼容根目录与子目录部署。
+> 构建产物是纯静态文件，把 `dist/` 丢到任意静态服务器（Nginx、Vercel、Netlify 等）即可运行，不需要后端。
 
 ---
 
@@ -78,13 +74,14 @@ npm run preview   # 本地预览打包结果
 - **搜索**：同时匹配标题、正文与标签
 - **排序**：最近编辑 / 创建时间 / 标题排序（自定义下拉菜单，非浏览器原生控件）
 - **置顶与收藏**：置顶笔记恒排最前，收藏独立成视图
+- **卡片操作常驻**：置顶、收藏、删除三个图标固定在卡片右上角，不依赖鼠标悬浮才出现
 
 ### 🎨 外观
 
 - **10 套配色 × 明暗两态**：移植自 Hexo `liquid` 主题——青绿、暖陶、海蓝、森绿、落日、墨灰、天青、琥珀、靛蓝、纸墨，默认靛蓝
 - **无高斯模糊**：弹窗遮罩只做轻微压暗，保留通透感与可读性
 - **细节动效**：卡片依次入场、视图淡入、面板弹出、按钮按压反馈
-- **自定义提示**：所有按钮悬浮提示都是应用内美化气泡，不是浏览器原生 `title`
+- **自定义提示**：只有纯图标按钮才有悬浮提示（应用内美化气泡，不是浏览器原生 `title`），带文字的按钮、导航、笔记本、标签等不再重复提示
 
 ### 🧰 输出
 
@@ -135,6 +132,7 @@ Windows 用 `Ctrl`，macOS 用 `⌘`。
 ## 目录结构
 
 ```
+start.vbs                  一键静默启动本地服务（Windows 双击）
 src/
 ├─ components/
 │  ├─ NoteSidebar.vue      侧栏：笔记本、标签、配色、备份

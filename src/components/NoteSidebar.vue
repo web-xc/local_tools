@@ -112,7 +112,6 @@ onUnmounted(() => document.removeEventListener('click', closePaletteOnOutside))
 
     <button
       class="new-note-btn"
-      v-tooltip="'新建笔记  Ctrl + N'"
       @click="createNote(); emit('created'); emit('close')"
     >
       <Plus :size="17" :stroke-width="2.4" />
@@ -126,7 +125,6 @@ onUnmounted(() => document.removeEventListener('click', closePaletteOnOutside))
         :key="item.key"
         class="nav-item"
         :class="{ active: state.activeView === item.key }"
-        v-tooltip="item.label"
         @click="go(item.key)"
       >
         <component :is="item.icon" :size="17" />
@@ -137,7 +135,7 @@ onUnmounted(() => document.removeEventListener('click', closePaletteOnOutside))
 
     <div class="sidebar-section">
       <div class="section-title">
-        <button class="section-collapse" v-tooltip="collapsed('notebooks') ? '展开笔记本' : '折叠笔记本'" @click="toggleSection('notebooks')">
+        <button class="section-collapse" @click="toggleSection('notebooks')">
           <ChevronDown :size="13" class="section-caret" :class="{ collapsed: collapsed('notebooks') }" />
           <span class="label">笔记本</span>
         </button>
@@ -150,7 +148,7 @@ onUnmounted(() => document.removeEventListener('click', closePaletteOnOutside))
           class="notebook-row"
           :class="{ active: state.activeView === notebook.id }"
         >
-          <button class="notebook-main" v-tooltip="notebook.name" @click="go(notebook.id)" @dblclick="startRename(notebook)">
+          <button class="notebook-main" @click="go(notebook.id)" @dblclick="startRename(notebook)">
             <span class="notebook-dot" :style="{ background: notebook.color }" />
             <input
               v-if="editingId === notebook.id"
@@ -176,21 +174,21 @@ onUnmounted(() => document.removeEventListener('click', closePaletteOnOutside))
 
     <div v-if="allTags().length" class="sidebar-section tag-section">
       <div class="section-title">
-        <button class="section-collapse" v-tooltip="collapsed('tags') ? '展开标签' : '折叠标签'" @click="toggleSection('tags')">
+        <button class="section-collapse" @click="toggleSection('tags')">
           <ChevronDown :size="13" class="section-caret" :class="{ collapsed: collapsed('tags') }" />
           <span class="label">标签</span>
         </button>
       </div>
       <div v-show="!collapsed('tags')" class="tag-cloud">
-        <button v-for="tag in allTags()" :key="tag" class="tag-chip" v-tooltip="`筛选标签 ${tag}`" @click="emit('search-tag', tag); emit('close')">
+        <button v-for="tag in allTags()" :key="tag" class="tag-chip" @click="emit('search-tag', tag); emit('close')">
           # {{ tag }}
         </button>
       </div>
     </div>
 
     <div class="sidebar-footer">
-      <button class="footer-btn label" v-tooltip="'导出 JSON 备份'" @click="exportBackup"><Download :size="16" /> 导出备份</button>
-      <button class="footer-btn label" v-tooltip="'导入 JSON 备份'" @click="fileInput?.click()"><Upload :size="16" /> 导入备份</button>
+      <button class="footer-btn label" @click="exportBackup"><Download :size="16" /> 导出备份</button>
+      <button class="footer-btn label" @click="fileInput?.click()"><Upload :size="16" /> 导入备份</button>
       <button class="footer-icon" v-tooltip="'快捷键说明  Ctrl + /'" @click="emit('shortcuts')"><Keyboard :size="16" /></button>
 
       <div class="appearance-wrap">
@@ -213,7 +211,6 @@ onUnmounted(() => document.removeEventListener('click', closePaletteOnOutside))
               :key="palette.id"
               class="palette-swatch"
               :class="{ active: state.palette === palette.id }"
-              v-tooltip="palette.label"
               @click="setPalette(palette.id)"
             >
               <span class="palette-dot" :style="{ background: palette.color }">

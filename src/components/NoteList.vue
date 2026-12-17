@@ -158,7 +158,6 @@ function stopAndRun(event: Event, action: () => void): void {
             <button
               class="sort-trigger"
               :class="{ open: sortOpen }"
-              v-tooltip="'排序方式'"
               :aria-expanded="sortOpen"
               aria-haspopup="listbox"
               @click="toggleSortMenu"
@@ -190,7 +189,7 @@ function stopAndRun(event: Event, action: () => void): void {
         <!-- 分组视图：全部笔记 / 我的收藏 -->
         <template v-if="grouped">
           <div v-for="group in groups" :key="group.id" class="note-group">
-            <button class="group-header" v-tooltip="isCollapsed(group.id) ? `展开 ${group.name}` : `折叠 ${group.name}`" @click="toggleGroup(group.id)">
+            <button class="group-header" @click="toggleGroup(group.id)">
               <ChevronDown :size="14" class="group-caret" :class="{ collapsed: isCollapsed(group.id) }" />
               <span class="group-dot" :style="{ background: group.color }" />
               <span class="group-name">{{ group.name }}</span>
@@ -210,8 +209,6 @@ function stopAndRun(event: Event, action: () => void): void {
               >
                 <div class="card-top">
                   <h3>{{ note.title || '未命名笔记' }}</h3>
-                  <Pin v-if="note.pinned" :size="11" class="pin-mark" />
-                  <Star v-if="note.favorite" :size="11" class="fav-mark" />
                 </div>
                 <p class="card-excerpt">{{ plainExcerpt(note.content, 80) }}</p>
                 <div class="card-bottom">
@@ -255,8 +252,6 @@ function stopAndRun(event: Event, action: () => void): void {
           >
             <div class="card-top">
               <h3>{{ note.title || '未命名笔记' }}</h3>
-              <Pin v-if="note.pinned" :size="11" class="pin-mark" />
-              <Star v-if="note.favorite" :size="11" class="fav-mark" />
             </div>
             <p class="card-excerpt">{{ plainExcerpt(note.content, 80) }}</p>
             <div class="card-bottom">

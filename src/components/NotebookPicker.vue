@@ -59,7 +59,6 @@ onUnmounted(() => {
     <button
       class="notebook-trigger"
       :class="{ open }"
-      v-tooltip="'切换笔记本'"
       :aria-expanded="open"
       aria-haspopup="listbox"
       @click="toggle"

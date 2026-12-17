@@ -251,7 +251,7 @@ function exportWord(): void {
         </div>
         <div class="editor-header-spacer" />
         <div class="header-actions">
-          <button class="mode-switch" :class="{ editing }" v-tooltip="editing ? '返回所见即所得预览  Ctrl + E' : '切换到源码编辑  Ctrl + E'" @click="toggleMode">
+          <button class="mode-switch" :class="{ editing }" @click="toggleMode">
             <PenLine v-if="!editing" :size="14" />
             <Check v-else :size="14" />
             {{ editing ? '预览' : '源码' }}
@@ -354,13 +354,13 @@ function exportWord(): void {
         <div class="writing-area">
           <div class="editor-toolbar">
             <div class="tool-group">
-              <button v-for="tool in tools" :key="tool.label" v-tooltip="`插入${tool.hint}`" @click="insertMarkup(tool.before, tool.after, tool.placeholder)">{{ tool.label }}</button>
+              <button v-for="tool in tools" :key="tool.label" @click="insertMarkup(tool.before, tool.after, tool.placeholder)">{{ tool.label }}</button>
               <span class="tool-sep" />
               <button v-tooltip="'插入表格'" @click="insertBlock('\n| 列 1 | 列 2 |\n| --- | --- |\n| 内容 | 内容 |\n')"><Table2 :size="14" /></button>
               <button v-tooltip="'插入代码块'" @click="insertBlock('\n```\n代码\n```\n')"><Code2 :size="14" /></button>
               <button v-tooltip="'插入今天日期'" @click="insertBlock(today)"><CalendarDays :size="14" /></button>
             </div>
-            <button class="preview-toggle" v-tooltip="'返回所见即所得预览  Ctrl + E'" @click="toggleMode">
+            <button class="preview-toggle" @click="toggleMode">
               <Check :size="15" /> 预览
             </button>
           </div>
